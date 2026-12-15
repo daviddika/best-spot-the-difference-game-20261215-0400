@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p>Two pictures. Seven quiet lies. Find them all.</p>
+      </div>
+    </div>
+    <nav id="modeTabs" aria-label="Game mode"></nav>
+    <div class="top-actions">
+      <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true">Sound on</button>
+      <button id="helpBtn" class="chip-btn" type="button">How to play</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-live="polite">
+    <div class="hud-card scene-card">
+      <span class="hud-label">Scene</span>
+      <strong id="sceneName">Cozy Kitchen</strong>
+      <span id="sceneSub" class="hud-sub">Level 1 · Gentle</span>
+    </div>
+    <div class="hud-card counter-card">
+      <span class="hud-label">Differences</span>
+      <strong><span id="foundCount">0</span><span class="dim"> / </span><span id="totalCount">7</span></strong>
+      <span id="remainText" class="hud-sub">7 still hiding</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="clock">3:00</strong>
+      <div class="timebar"><div id="timeFill"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="streakText" class="hud-sub">Streak ×1</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Mistakes</span>
+      <strong id="mistakes">0</strong>
+      <span class="hud-sub" id="penaltyText">Wrong tap −5s</span>
+    </div>
+    <div class="hud-actions">
+      <button id="hintBtn" class="primary-btn" type="button">Hint · <span id="hintsLeft">3</span></button>
+      <button id="zoomBtn" class="chip-btn" type="button" aria-pressed="false">Zoom</button>
+      <button id="pauseBtn" class="chip-btn" type="button">Pause</button>
+      <button id="restartBtn" class="chip-btn" type="button">Restart</button>
+    </div>
+  </section>
+
+  <main id="stageWrap">
+    <div id="stage">
+      <figure class="panel" id="panelLeft">
+        <figcaption><span class="panel-tag">Original</span><span class="panel-note">study me</span></figcaption>
+        <div class="canvas-box">
+          <canvas id="canvasLeft" width="560" height="420" tabindex="0" aria-label="Original picture. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+        </div>
+      </figure>
+      <div id="divider" aria-hidden="true"><span>vs</span></div>
+      <figure class="panel" id="panelRight">
+        <figcaption><span class="panel-tag alt">Twin</span><span class="panel-note">something changed…</span></figcaption>
+        <div class="canvas-box">
+          <canvas id="canvasRight" width="560" height="420" tabindex="0" aria-label="Twin picture. Click a difference, or use arrow keys and Enter."></canvas>
+        </div>
+      </figure>
+    </div>
+    <div id="toast" role="status"></div>
+
+    <div id="overlay" class="hidden">
+      <div id="overlayCard">
+        <p id="overlayKicker">Scene complete</p>
+        <h2 id="overlayTitle">Every lie found</h2>
+        <p id="overlayBody"></p>
+        <div id="overlayStars" aria-hidden="true"></div>
+        <div id="overlayStats"></div>
+        <div class="overlay-actions">
+          <button id="overlayPrimary" class="primary-btn big" type="button">Next scene</button>
+          <button id="overlaySecondary" class="chip-btn big" type="button">Replay</button>
+          <button id="overlayAtlas" class="chip-btn big" type="button">Scene atlas</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="bottomBar">
+    <div id="pips" aria-label="Found progress"></div>
+    <p id="message">Click either picture where they disagree. Keys: arrows move the reticle, Enter marks, H hint, Z zoom, P pause.</p>
+    <div id="seedText"></div>
+  </section>
+
+  <section id="atlas" class="hidden" aria-label="Scene atlas">
+    <div class="atlas-head">
+      <div>
+        <h2>Scene atlas</h2>
+        <p>Six hand-painted rooms, each hiding its own set of changes. Finish one to unlock the next; earn up to three stars per scene.</p>
+      </div>
+      <button id="atlasClose" class="primary-btn" type="button">Back to the hunt</button>
+    </div>
+    <div id="atlasGrid"></div>
+    <div id="modeCards"></div>
+  </section>
+
+  <div id="help" class="hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-card">
+      <h2 id="helpTitle">How to play</h2>
+      <ul>
+        <li>The <b>Twin</b> on the right differs from the <b>Original</b> in a handful of places — a colour, a missing bird, one extra stripe.</li>
+        <li>Click either picture on a difference to ring it on both. The counter and pips track how many remain.</li>
+        <li>Finds in a row build a <b>streak multiplier</b>. A wrong tap breaks the streak and costs time in timed modes.</li>
+        <li><b>Hints</b> pulse a ring around one unfound difference, but cost score. Hardcore allows a single hint.</li>
+        <li>Modes: <b>Timed</b> races the clock, <b>Zen</b> never does, <b>Daily</b> deals everyone the same seeded set, <b>Hardcore</b> is short, sharp and stingy.</li>
+        <li>Keyboard: arrows move the reticle, <b>Enter</b> marks, <b>H</b> hint, <b>Z</b> zoom, <b>P</b> pause, <b>R</b> restart.</li>
+      </ul>
+      <button id="helpClose" class="primary-btn big" type="button">Start hunting</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
